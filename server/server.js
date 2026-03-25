@@ -25,4 +25,4 @@ mongoose.connect(process.env.MONGO_URI)
   console.log("Connected to MongoDB Atlas");
   app.listen(PORT, () => console.log(`Backend Server running on port ${PORT}`));
 })
-.catch(err => console.error("MongoDB Connection Error:", err.message));
+.catch(err => console.error("MongoDB is in Connection Error:", err.message));
