@@ -4,6 +4,8 @@ import { User, Calendar, Image as ImageIcon, FileText, PlusCircle, LayoutGrid, L
 import { Link } from 'react-router-dom';
 import toast from 'react-hot-toast';
 
+import Header from './Header';
+
 const Dashboard = () => {
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -31,23 +33,8 @@ const Dashboard = () => {
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-indigo-500/10 rounded-full blur-[120px] -z-10 translate-x-1/2 -translate-y-1/2"></div>
       <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-violet-600/5 rounded-full blur-[100px] -z-10 -translate-x-1/4 translate-y-1/4"></div>
 
-      <header className="flex flex-col md:flex-row items-center justify-between mb-12 gap-6 bg-gray-900/50 backdrop-blur-3xl p-8 rounded-[30px] border border-white/5">
-        <div>
-          <h1 className="text-4xl font-black mb-2 flex items-center gap-3">
-             <LayoutGrid className="w-10 h-10 text-indigo-400" />
-             Content Studio
-          </h1>
-          <p className="text-gray-400 font-medium">Manage and view your creations</p>
-        </div>
-        
-        <Link 
-          to="/create" 
-          className="flex items-center gap-2 px-8 py-4 bg-white text-black font-black rounded-2xl hover:bg-gray-200 transition-all hover:scale-105 active:scale-95 shadow-xl shadow-white/5"
-        >
-          <PlusCircle className="w-5 h-5" />
-          NEW POST
-        </Link>
-      </header>
+      <Header />
+
 
       {loading ? (
         <div className="flex flex-col items-center justify-center p-20 gap-4">
