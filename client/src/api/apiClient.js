@@ -4,17 +4,14 @@ const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
 const apiClient = axios.create({
   baseURL: API_URL,
+  withCredentials: true, // Crucial for sending cookies
 });
 
-// Request Interceptor to attach JWT
+// Request Interceptor (Optional: Logging or other headers)
 apiClient.interceptors.request.use(
   (config) => {
-    const token = localStorage.getItem('token');
-    if (token) {
-      config.headers.Authorization = `Bearer ${token}`;
-    }
-    // IMPORTANT: Do NOT set Content-Type: application/json here!
-    // The browser automatically sets the correct header for FormData.
+    // We no longer manually attach the Authorization header.
+    // The browser handles the 'token' cookie automatically.
     return config;
   },
   (error) => {
