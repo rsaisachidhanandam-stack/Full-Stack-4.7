@@ -38,4 +38,45 @@ router.post('/', auth, async (req, res) => {
   }
 });
 
+// DELETE /api/posts/:id - Delete a post
+router.delete('/:id', auth, async (req, res) => {
+  try {
+    const post = await Post.findById(req.params.id);
+    if (!post) return res.status(404).json({ message: "Post not found" });
+
+    // Authorization: Check if user is author
+    if (post.author.toString() !== req.user.id) {
+      return res.status(403).json({ message: "Not authorized to delete this post" });
+    }
+
+    await post.deleteOne();
+    res.json({ message: "Post deleted successfully" });
+  } catch (error) {
+    res.status(500).json({ message: "Server error" });
+  }
+});
+
+// PUT /api/posts/:id - Update a post
+router.put('/:id', auth, async (req, res) => {
+  try {
+    const { title, content, coverImage } = req.body;
+    const post = await Post.findById(req.params.id);
+    if (!post) return res.status(404).json({ message: "Post not found" });
+
+    // Authorization: Check if user is author
+    if (post.author.toString() !== req.user.id) {
+      return res.status(403).json({ message: "Not authorized to update this post" });
+    }
+
+    post.title = title || post.title;
+    post.content = content || post.content;
+    post.coverImage = coverImage || post.coverImage;
+
+    const updatedPost = await post.save();
+    res.json(updatedPost);
+  } catch (error) {
+    res.status(500).json({ message: "Server error" });
+  }
+});
+
 module.exports = router;
